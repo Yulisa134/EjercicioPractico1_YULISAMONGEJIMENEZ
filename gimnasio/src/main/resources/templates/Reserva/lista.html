@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Reservas</title></head>
+<body>
+<div layout:fragment="contenido">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-bookmark-check-fill text-danger"></i> Reservas de Clases</h2>
+        <a th:href="@{/reservas/nuevo}" class="btn btn-gym-primary">
+            <i class="bi bi-plus-circle-fill"></i> Nueva Reserva
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(reservas)}" class="alert alert-info">
+        <i class="bi bi-info-circle-fill"></i> No tienes Reservas aun!
+    </div>
+
+    <div th:unless="${#lists.isEmpty(reservas)}" class="table-responsive shadow-sm rounded">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Clase</th>
+                    <th>Categoría</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="res : ${reservas}">
+                    <td th:text="${res.id}">1</td>
+                    <td class="fw-semibold" th:text="${res.nombreCliente}">Yulisa Monge</td>
+                    <td th:text="${#temporals.format(res.fecha, 'dd/MM/yyyy')}">15/2/2005</td>
+                    <td th:text="${res.servicio.nombre}">Cardio</td>
+                    <td>
+                        <span class="badge-categoria"
+                              th:text="${res.servicio.categoria.nombre}">Funcional</span>
+                    </td>
+                    <td class="text-center">
+                        <a th:href="@{/reservas/editar/{id}(id=${res.id})}"
+                           class="btn btn-sm btn-warning me-1">
+                            <i class="bi bi-pencil-fill"></i> Editar
+                        </a>
+                        <a th:href="@{/reservas/eliminar/{id}(id=${res.id})}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('¿Deseas cancelar esta reserva?')">
+                            <i class="bi bi-trash3-fill"></i> Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

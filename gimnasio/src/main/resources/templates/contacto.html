@@ -1,0 +1,109 @@
+!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Contacto</title></head>
+<body>
+<div layout:fragment="contenido">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold mb-4">
+                <i class="bi bi-chat-dots-fill text-danger"></i> Quejas y Sugerencias
+            </h2>
+
+            <!-- Mensaje de éxito tras envío -->
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill"></i>
+                <span th:text="${mensajeExito}">Mensaje enviado.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <div class="card border-0 shadow">
+                <div class="card-header text-white fw-bold" style="background:#e63946;">
+                    <i class="bi bi-envelope-fill"></i> Envíanos tu mensaje
+                </div>
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-4">
+                        ¿Tienes alguna queja, sugerencia o consulta? Completa nuestro formulario y nuestro equipo te responderá en segundos.
+                    </p>
+
+                    <!-- FORMULARIO DE CONTACTO — solo interfaz, sin integración a BD -->
+                    <form th:action="@{/contacto/enviar}" method="post">
+
+                        <div class="mb-3">
+                            <label for="nombreContacto" class="form-label fw-semibold">
+                                <i class="bi bi-person-fill text-danger"></i> Tu Nombre
+                            </label>
+                            <input type="text"
+                                   id="nombreContacto"
+                                   name="nombre"
+                                   class="form-control"
+                                   placeholder="Escribe tu nombre completo"
+                                   required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="correoContacto" class="form-label fw-semibold">
+                                <i class="bi bi-envelope-fill text-danger"></i> Correo Electrónico
+                            </label>
+                            <input type="email"
+                                   id="correoContacto"
+                                   name="correo"
+                                   class="form-control"
+                                   placeholder="tucorreo@ejemplo.com"
+                                   required/>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="mensajeContacto" class="form-label fw-semibold">
+                                <i class="bi bi-chat-left-text-fill text-danger"></i> Mensaje
+                            </label>
+                            <textarea id="mensajeContacto"
+                                      name="mensaje"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Escribe tu consulta, queja o sugerencia..."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-gym-primary w-100 py-2">
+                            <i class="bi bi-send-fill"></i> Enviar Mensaje
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Info adicional de contacto -->
+            <div class="row mt-4 g-3">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center p-3">
+                        <i class="bi bi-telephone-fill fs-2 text-danger"></i>
+                        <p class="mt-2 mb-0 fw-semibold">+506 88544-1245</p>
+                        <small class="text-muted">Lun a Vie, 5am – 6pm</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center p-3">
+                        <i class="bi bi-envelope-fill fs-2 text-danger"></i>
+                        <p class="mt-2 mb-0 fw-semibold">infor@gympower.cr</p>
+                        <small class="text-muted">Respuesta en menos de 24 horas</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center p-3">
+                        <i class="bi bi-geo-alt-fill fs-2 text-danger"></i>
+                        <p class="mt-2 mb-0 fw-semibold">Limon, Costa Rica</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Clases</title></head>
+<body>
+<div layout:fragment="contenido">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-calendar2-week-fill text-danger"></i> Clases de Entrenamiento</h2>
+        <a th:href="@{/servicios/nuevo}" class="btn btn-gym-primary">
+            <i class="bi bi-plus-circle-fill"></i> Nueva Clase
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(servicios)}" class="alert alert-info">
+        <i class="bi bi-info-circle-fill"></i> No tienes clases!
+
+    <div th:unless="${#lists.isEmpty(servicios)}" class="table-responsive shadow-sm rounded">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre de la Clase:</th>
+                    <th>Precio: </th>
+                    <th>Categoría: </th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="serv : ${servicios}">
+                    <td th:text="${serv.id}">1</td>
+                    <td class="fw-semibold" th:text="${serv.nombre}">Cardio</td>
+                    <td th:text="${#numbers.formatDecimal(serv.precio, 1, 'COMMA', 2, 'POINT')}">8000.00</td>
+                    <td>
+                        <span class="badge-categoria" th:text="${serv.categoria.nombre}">Funcional</span>
+                    </td>
+                    <td class="text-center">
+                        <a th:href="@{/servicios/editar/{id}(id=${serv.id})}"
+                           class="btn btn-sm btn-warning me-1">
+                            <i class="bi bi-pencil-fill"></i> Editar
+                        </a>
+                        <a th:href="@{/servicios/eliminar/{id}(id=${serv.id})}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('¿Deseas eliminar esta clase?')">
+                            <i class="bi bi-trash3-fill"></i> Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>
